@@ -8,7 +8,7 @@ byte and compared with the code that is on chain (see [Reproduce the build](#rep
 
 > The contracts are not audited by an outside firm. Mainnet runs a guarded launch with a deposit limit and a TVL limit per token.
 
-## Deployed contracts
+## Deployed on Robinhood Chain
 
 Robinhood Chain mainnet, chain ID `4663`. Deploy block `109068956`.
 
@@ -36,7 +36,7 @@ The addresses are also in [`deployments/4663.json`](deployments/4663.json).
 
 ### Public functions
 
-| Function | What it does |
+| Read or call | What it does |
 | :--- | :--- |
 | `transact(s, e)` | Deposit, private transfer or withdraw of a base token. `extAmount > 0` is a deposit from the caller, `< 0` a withdraw to `recipient` |
 | `transactETH(s, e)` | The same with native ETH: a deposit is wrapped to WETH, a withdraw is unwrapped |
@@ -88,22 +88,17 @@ Read from the chain when this repository was prepared. The values below can be c
 | `FeeTaken(tokenId, gross0, gross1, fee0, fee1)` | The platform fee taken from collected trading fees |
 | `Paused`, `CapsSet`, `PoolAdded`, `PoolEnabled`, `WethSet` | Owner actions |
 
-## Files
+## Build and test
 
-| Path | Contents |
-| :--- | :--- |
-| `src/ShieldedPool.sol` | The pool |
-| `src/MerkleTreeWithHistory.sol` | The incremental Poseidon tree and its root history |
-| `src/UniswapV3Adapter.sol` | The wrapper around the Uniswap V3 position manager and router |
-| `src/verifiers/` | `SpendVerifier.sol` and `PositionVerifier.sol`, generated from the circuits (see [circuits](https://github.com/Qubrix-apps/circuits)) |
-| `src/interfaces/` | Interfaces of Poseidon, the verifiers, the position manager and the router |
-| `artifacts/` | ABI, runtime bytecode and immutable slots of the three deployed contracts |
-| `deployments/4663.json` | The deployed addresses |
-| `scripts/reproduce.mjs` | Rebuilds the bytecode and compares it with the artifacts and with the chain |
+No Foundry is needed: Node 20 or newer is enough.
 
-The sources are the exact files that were deployed and verified on Sourcify (exact match). Some comments in them are in
-Indonesian: the compiler writes a hash of the source into the bytecode, so a comment cannot be translated without changing
-the bytecode.
+```bash
+git clone https://github.com/Qubrix-apps/contracts
+cd contracts
+npm ci
+npm test                              # rebuilds the contracts and checks the artifacts and the ABI
+QUBRIX_LIVE=1 npm test                # also compares the code with Robinhood Chain
+```
 
 ## Reproduce the build
 
@@ -129,14 +124,30 @@ The script exits with `0` when everything matches and `1` otherwise. The immutab
 and the Poseidon addresses) are set by the constructor, so they are set to zero before the comparison. The metadata hash
 at the end of the bytecode is compared as well, so the match covers the source, the settings and the dependencies.
 
-`npm test` runs the rebuild and checks the ABI. `QUBRIX_LIVE=1 npm test` adds the comparison with the chain.
+## Layout
 
-## Chains
+| Path | Contents |
+| :--- | :--- |
+| `src/ShieldedPool.sol` | The pool |
+| `src/MerkleTreeWithHistory.sol` | The incremental Poseidon tree and its root history |
+| `src/UniswapV3Adapter.sol` | The wrapper around the Uniswap V3 position manager and router |
+| `src/verifiers/` | `SpendVerifier.sol` and `PositionVerifier.sol`, generated from the circuits (see [circuits](https://github.com/Qubrix-apps/circuits)) |
+| `src/interfaces/` | Interfaces of Poseidon, the verifiers, the position manager and the router |
+| `artifacts/` | ABI, runtime bytecode and immutable slots of the three deployed contracts |
+| `deployments/4663.json` | The deployed addresses |
+| `scripts/reproduce.mjs` | Rebuilds the bytecode and compares it with the artifacts and with the chain |
 
-| Network | Chain ID |
-| :--- | ---: |
-| Robinhood Chain | 4663 |
+The sources are the exact files that were deployed and verified on Sourcify (exact match). Some comments in them are in
+Indonesian: the compiler writes a hash of the source into the bytecode, so a comment cannot be translated without changing
+the bytecode.
+
+## Related
+
+- [interfaces](https://github.com/Qubrix-apps/interfaces): ABI and addresses
+- [circuits](https://github.com/Qubrix-apps/circuits): the circuits and the ceremony keys the verifiers come from
+- [docs](https://github.com/Qubrix-apps/docs): how Qubrix works
+- [verify](https://github.com/Qubrix-apps/verify): checks that an address runs these contracts from your own machine
 
 ## License
 
-[MIT](LICENSE)
+MIT
