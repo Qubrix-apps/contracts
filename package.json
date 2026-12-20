@@ -1,0 +1,21 @@
+{
+  "name": "qubrix-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Qubrix contracts on Robinhood Chain and a script that rebuilds their bytecode",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "reproduce": "node scripts/reproduce.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.1.0"
+  },
+  "devDependencies": {
+    "solc": "0.8.28"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

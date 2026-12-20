@@ -1,0 +1,10 @@
+{
+  "chainId": 4663,
+  "network": "Robinhood Chain",
+  "deployBlock": 109068956,
+  "contracts": {
+    "ShieldedPool": "0xb09282Fb7ba57811299096c022d69764f149022d",
+    "SpendVerifier": "0x89a0a54BEE97Dc19b3c66c91FE5325a0252f923C",
+    "PositionVerifier": "0xd4e5386c08e9283072433148b7aae9a36b0521be"
+  }
+}
