@@ -2,7 +2,7 @@
   "contractName": "PositionVerifier",
   "source": "src/verifiers/PositionVerifier.sol",
   "compiler": "solc 0.8.28, viaIR, optimizer 200 runs",
-  "address": "0xd4e5386c08e9283072433148b7aae9a36b0521be",
+  "address": "0xD4e5386c08e9283072433148b7AAE9a36b0521bE",
   "chainId": 4663,
   "abi": [
     {

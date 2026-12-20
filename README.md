@@ -16,7 +16,7 @@ Robinhood Chain mainnet, chain ID `4663`. Deploy block `109068956`.
 | :--- | :--- | :--- |
 | `ShieldedPool` | [`0xb09282Fb7ba57811299096c022d69764f149022d`](https://robinhoodchain.blockscout.com/address/0xb09282Fb7ba57811299096c022d69764f149022d) | The pool: notes, nullifiers, deposits, withdrawals and Uniswap V3 positions |
 | `SpendVerifier` | [`0x89a0a54BEE97Dc19b3c66c91FE5325a0252f923C`](https://robinhoodchain.blockscout.com/address/0x89a0a54BEE97Dc19b3c66c91FE5325a0252f923C) | Groth16 verifier of the `spend` circuit (two notes in, two notes out) |
-| `PositionVerifier` | [`0xd4e5386c08e9283072433148b7aae9a36b0521be`](https://robinhoodchain.blockscout.com/address/0xd4e5386c08e9283072433148b7aae9a36b0521be) | Groth16 verifier of the `position` circuit (change who owns a position) |
+| `PositionVerifier` | [`0xD4e5386c08e9283072433148b7AAE9a36b0521bE`](https://robinhoodchain.blockscout.com/address/0xD4e5386c08e9283072433148b7AAE9a36b0521bE) | Groth16 verifier of the `position` circuit (change who owns a position) |
 
 The pool also calls two contracts that Qubrix did not write: the Poseidon hash library `poseidon-solidity` at its fixed
 CREATE2 addresses (`PoseidonT3` `0x3333333C0A88F9BE4fd23ed0536F9B6c427e3B93`, `PoseidonT4`
@@ -122,7 +122,7 @@ ShieldedPool: 0xb09282Fb7ba57811299096c022d69764f149022d on chain 4663 matches t
 SpendVerifier: rebuilt bytecode matches the artifact (2231 bytes)
 SpendVerifier: 0x89a0a54BEE97Dc19b3c66c91FE5325a0252f923C on chain 4663 matches the rebuilt bytecode (immutables masked)
 PositionVerifier: rebuilt bytecode matches the artifact (1752 bytes)
-PositionVerifier: 0xd4e5386c08e9283072433148b7aae9a36b0521be on chain 4663 matches the rebuilt bytecode (immutables masked)
+PositionVerifier: 0xD4e5386c08e9283072433148b7AAE9a36b0521bE on chain 4663 matches the rebuilt bytecode (immutables masked)
 ```
 
 The script exits with `0` when everything matches and `1` otherwise. The immutable slots (the verifier addresses, the fee
