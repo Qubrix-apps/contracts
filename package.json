@@ -13,7 +13,7 @@
     "@openzeppelin/contracts": "5.1.0"
   },
   "devDependencies": {
-    "solc": "0.8.28"
+    "solc": "0.9.0"
   },
   "engines": {
     "node": ">=20"
